@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
+// Dexie uses number ID by default for auto-increment
 export const FeedSchema = z.object({
-    id: z.string().optional(), // Dexie auto-increments or uuid
+    id: z.number().optional(),
     url: z.string().url(),
     title: z.string(),
     description: z.string().optional(),
@@ -9,10 +10,10 @@ export const FeedSchema = z.object({
     iconUrl: z.string().optional(),
 });
 
-export type Feed = z.infer<typeof FeedSchema> & { id?: number }; // Dexie uses number ID by default often, but can be string
+export type Feed = z.infer<typeof FeedSchema>;
 
 export const StorySchema = z.object({
-    id: z.string().optional(),
+    id: z.number().optional(),
     feedId: z.number(), // Foreign key to Feed
     title: z.string(),
     link: z.string().url(),
@@ -25,7 +26,7 @@ export const StorySchema = z.object({
     isSaved: z.boolean().default(false), // "Bookmark"
 });
 
-export type Story = z.infer<typeof StorySchema> & { id?: number };
+export type Story = z.infer<typeof StorySchema>;
 
 export const CreateFeedSchema = z.object({
     url: z.string().url("Please enter a valid URL"),

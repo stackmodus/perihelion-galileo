@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks'; // Auto-updates React on DB changes!
 import { db } from '../db';
-import { Feed, Story } from '../types';
+import type { Feed, Story } from '../types';
 import { rssService } from '../services/rssService';
 
 interface AppContextType {

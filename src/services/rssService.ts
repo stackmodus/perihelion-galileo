@@ -1,6 +1,6 @@
 import Parser from 'rss-parser';
 import { db } from '../db';
-import { Feed, Story } from '../types';
+import type { Feed, Story } from '../types';
 
 // Use a public CORS proxy. 
 // In a production app, we would use our own backend proxy.
@@ -82,34 +82,6 @@ export const rssService = {
 
             try {
                 const feedData = await this.fetchFeed(feed.url);
-
-                // @ts-ignore
-                const newStories: Story[] = feedData.items
-                    .map((item) => ({
-                        feedId: feed.id!,
-                        title: item.title || 'Untitled',
-                        link: item.link || '',
-                        content: item.content,
-                        contentSnippet: item.contentSnippet,
-                        pubDate: item.pubDate ? new Date(item.pubDate).getTime() : Date.now(),
-                        isoDate: item.isoDate,
-                        author: item.creator,
-                        isRead: false,
-                        isSaved: false,
-                    }))
-                    // Simple duplicate check by link. 
-                    // Real implementations might need more robust checks.
-                    .filter(async (s) => {
-                        const exists = await db.stories.where({ feedId: feed.id, link: s.link }).count();
-                        return exists === 0;
-                    });
-
-                // This filter above is async, but .filter() doesn't wait for promises.
-                // We actually need to loop or use Promise.all.
-                // Let's do a smarter "upsert" or simpler check.
-                // For MVP, let's just insert and catch "ConstraintError" if we had a unique index on link?
-                // We defined index 'feedId, link' but not unique.
-                // Let's manually check for each batch.
 
                 // Better approach: Get latest story date for this feed, only add newer.
                 const latestStory = await db.stories.where('feedId').equals(feed.id).reverse().sortBy('pubDate');

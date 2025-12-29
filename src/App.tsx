@@ -1,35 +1,55 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import { Sidebar } from './components/Sidebar';
+import { FeedGrid } from './components/FeedGrid';
+import { AddFeedModal } from './components/AddFeedModal';
+import { AppProvider, useApp } from './context/AppContext';
+import { RefreshCw } from 'lucide-react';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+function MainLayout() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { refreshFeeds, isLoading, selectedFeedId, feeds } = useApp();
+
+  const getHeaderTitle = () => {
+    if (selectedFeedId === 'all') return 'All Stories';
+    if (selectedFeedId === 'saved') return 'Saved Stories';
+    const feed = feeds.find(f => f.id === selectedFeedId);
+    return feed ? feed.title : 'Feed';
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app-container">
+      <Sidebar onAddFeed={() => setIsModalOpen(true)} />
+
+      <main className="main-content">
+        <header className="top-bar glass-panel">
+          <h2>{getHeaderTitle()}</h2>
+          <button
+            className="icon-btn"
+            onClick={() => refreshFeeds()}
+            title="Refresh Feeds"
+            disabled={isLoading}
+          >
+            <RefreshCw size={20} className={isLoading ? 'animate-spin' : ''} />
+          </button>
+        </header>
+
+        <div className="content-scroll">
+          <FeedGrid />
+        </div>
+      </main>
+
+      <AddFeedModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    </div>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <AppProvider>
+      <MainLayout />
+    </AppProvider>
+  );
+}
+
+export default App;
