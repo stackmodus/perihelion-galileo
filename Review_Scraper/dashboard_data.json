@@ -1,0 +1,82 @@
+{
+  "last_updated": "2026-01-19T01:45:00.000000",
+  "summary": {
+    "total_reviews": 337,
+    "positive_percent": 78,
+    "negative_percent": 16,
+    "neutral_percent": 6,
+    "positive_count": 263,
+    "negative_count": 54,
+    "neutral_count": 20
+  },
+  "monthly_trend": [
+    {"month": "2025-12", "positive": 75},
+    {"month": "2026-01", "positive": 79}
+  ],
+  "by_source": [
+    {
+      "name": "Trustpilot - Smart Start",
+      "url": "https://www.trustpilot.com/review/www.smartstartinc.com",
+      "positive": 92,
+      "negative": 5,
+      "neutral": 3,
+      "total_reviews": 72
+    },
+    {
+      "name": "Trustpilot - Road Guard",
+      "url": "https://www.trustpilot.com/review/roadguardinterlock.com",
+      "positive": 58,
+      "negative": 38,
+      "neutral": 4,
+      "total_reviews": 30
+    },
+    {
+      "name": "Trustpilot - Low Cost",
+      "url": "https://www.trustpilot.com/review/lowcostinterlock.com",
+      "positive": 84,
+      "negative": 13,
+      "neutral": 3,
+      "total_reviews": 31
+    },
+    {
+      "name": "Trustpilot - Intoxalock",
+      "url": "https://www.trustpilot.com/review/intoxalock.com",
+      "positive": 86,
+      "negative": 10,
+      "neutral": 4,
+      "total_reviews": 72
+    },
+    {
+      "name": "Trustpilot - LifeSafer",
+      "url": "https://www.trustpilot.com/review/lifesafer.com",
+      "positive": 80,
+      "negative": 15,
+      "neutral": 5,
+      "total_reviews": 66
+    },
+    {
+      "name": "Trustpilot - Guardian",
+      "url": "https://www.trustpilot.com/review/guardianinterlock.com",
+      "positive": 75,
+      "negative": 20,
+      "neutral": 5,
+      "total_reviews": 56
+    },
+    {
+      "name": "ConsumerAffairs - Smart Start",
+      "url": "https://www.consumeraffairs.com/automotive/smart_start.html",
+      "positive": 20,
+      "negative": 75,
+      "neutral": 5,
+      "total_reviews": 5
+    },
+    {
+      "name": "ConsumerAffairs - Guardian",
+      "url": "https://www.consumeraffairs.com/automotive/guardian_interlock.html",
+      "positive": 40,
+      "negative": 50,
+      "neutral": 10,
+      "total_reviews": 5
+    }
+  ]
+}

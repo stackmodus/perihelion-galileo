@@ -1,0 +1,107 @@
+{
+  "last_updated": "2026-01-19T01:45:00.000000",
+  "companies": [
+    {
+      "name": "Smart Start",
+      "total_reviews": 202,
+      "rating": 4.5,
+      "positive": 92,
+      "negative": 5,
+      "neutral": 3,
+      "distribution": {
+        "5star": 88,
+        "4star": 4,
+        "3star": 3,
+        "2star": 2,
+        "1star": 3
+      },
+      "review_link": "https://www.trustpilot.com/review/www.smartstartinc.com",
+      "scraped_at": "2026-01-19T01:45:00"
+    },
+    {
+      "name": "Intoxalock",
+      "total_reviews": 69,
+      "rating": 4.7,
+      "positive": 89,
+      "negative": 8,
+      "neutral": 3,
+      "distribution": {
+        "5star": 85,
+        "4star": 4,
+        "3star": 3,
+        "2star": 3,
+        "1star": 5
+      },
+      "review_link": "https://www.trustpilot.com/review/intoxalock.com",
+      "scraped_at": "2026-01-19T01:45:00"
+    },
+    {
+      "name": "LifeSafer",
+      "total_reviews": 67,
+      "rating": 4.5,
+      "positive": 83,
+      "negative": 14,
+      "neutral": 3,
+      "distribution": {
+        "5star": 78,
+        "4star": 5,
+        "3star": 3,
+        "2star": 2,
+        "1star": 12
+      },
+      "review_link": "https://www.trustpilot.com/review/lifesafer.com",
+      "scraped_at": "2026-01-19T01:45:00"
+    },
+    {
+      "name": "Low Cost Interlock",
+      "total_reviews": 50,
+      "rating": 4.5,
+      "positive": 75,
+      "negative": 22,
+      "neutral": 3,
+      "distribution": {
+        "5star": 70,
+        "4star": 5,
+        "3star": 3,
+        "2star": 3,
+        "1star": 19
+      },
+      "review_link": "https://www.trustpilot.com/review/lowcostinterlock.com",
+      "scraped_at": "2026-01-19T01:45:00"
+    },
+    {
+      "name": "Guardian Interlock",
+      "total_reviews": 52,
+      "rating": 3.5,
+      "positive": 74,
+      "negative": 23,
+      "neutral": 3,
+      "distribution": {
+        "5star": 65,
+        "4star": 9,
+        "3star": 3,
+        "2star": 4,
+        "1star": 19
+      },
+      "review_link": "https://www.trustpilot.com/review/guardianinterlock.com",
+      "scraped_at": "2026-01-19T01:45:00"
+    },
+    {
+      "name": "Road Guard Interlock",
+      "total_reviews": 51,
+      "rating": 4.7,
+      "positive": 59,
+      "negative": 41,
+      "neutral": 0,
+      "distribution": {
+        "5star": 57,
+        "4star": 2,
+        "3star": 0,
+        "2star": 2,
+        "1star": 39
+      },
+      "review_link": "https://www.trustpilot.com/review/roadguardinterlock.com",
+      "scraped_at": "2026-01-19T01:45:00"
+    }
+  ]
+}
